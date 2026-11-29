@@ -3,130 +3,574 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AxomRank: free preparation for Assam government exams (ADRE, APSC, TET, Assam Police)</title>
-<meta name="description" content="AxomRank is a free, bilingual (English and Assamese) learning app and set of resources for Assam government exam aspirants: lessons, previous-year questions with answers, Assam history, maps and syllabi.">
+<title>AxomRank: app, books, mock tests and PYQs for Assam government exams</title>
+<meta name="description" content="AxomRank is a bilingual (English and Assamese) learning app for ADRE, APSC CCE, Assam TET and Assam Police, with books, mock tests, previous-year questions and guides for Assam's exam aspirants.">
 <link rel="canonical" href="https://axomrank.com/">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#80151A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="AxomRank: free preparation for Assam government exams">
-<meta property="og:description" content="Free, bilingual lessons and real previous-year questions for ADRE, APSC CCE, Assam TET and Assam Police.">
+<meta property="og:site_name" content="AxomRank">
+<meta property="og:title" content="AxomRank: the learning app for Assam government exams">
+<meta property="og:description" content="Bilingual lessons, real previous-year questions, mock tests and books for ADRE, APSC CCE, Assam TET and Assam Police.">
 <meta property="og:url" content="https://axomrank.com/">
-<meta property="og:image" content="https://axomrank.com/icon-192.png">
+<meta property="og:image" content="https://axomrank.com/assets/brand/icon-512.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","name":"AxomRank","url":"https://axomrank.com/","logo":"https://axomrank.com/icon-192.png","founder":{"@type":"Person","name":"Angsuman Das"},"sameAs":["https://github.com/axomrank","https://axomrank.pages.dev"]},
- {"@type":"WebSite","name":"AxomRank","url":"https://axomrank.com/","inLanguage":["en","as"]},
- {"@type":"WebApplication","name":"AxomRank app","url":"https://axomrank.pages.dev","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser, installable)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+ {"@type":"Organization","@id":"https://axomrank.com/#org","name":"AxomRank","url":"https://axomrank.com/","logo":"https://axomrank.com/assets/brand/icon-512.png","email":"angsudas62@gmail.com","founder":{"@type":"Person","name":"Angsuman Das"},"sameAs":["https://github.com/axomrank","https://axomrank.pages.dev"]},
+ {"@type":"WebSite","name":"AxomRank","url":"https://axomrank.com/","inLanguage":["en","as"],"publisher":{"@id":"https://axomrank.com/#org"}},
+ {"@type":"WebApplication","name":"AxomRank app","url":"https://axomrank.pages.dev","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser, installable)","inLanguage":["en","as"],"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://axomrank.com/#org"}}
 ]}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap">
 <style>
-  body { margin: 0; background: #fff; color: #222; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Bengali", sans-serif; }
-  main, header, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
-  header { padding-top: 40px; }
-  h1 { font-size: 2rem; line-height: 1.25; margin: 0 0 8px; }
-  h2 { font-size: 1.35rem; margin: 2.2em 0 .4em; }
-  h3 { font-size: 1.05rem; margin: 1.4em 0 .2em; }
-  a { color: #80151A; }
-  .lead { font-size: 1.15rem; color: #444; }
-  .button { display: inline-block; background: #80151A; color: #fff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; margin: 8px 8px 0 0; }
-  .button.plain { background: #fff; color: #80151A; border: 1px solid #80151A; }
-  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
-  ul { padding-left: 1.2em; }
-  footer { color: #666; font-size: .9rem; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid #e5e5e5; margin-top: 48px; }
+/* AxomRank design system tokens (axomrank-brand-assets/design-system).
+   Mobile first: base rules are the phone layout; min-width queries add the tablet and desktop layout.
+   Layout idea: the Rang Ghar arcade — arched frames, one maroon band per story beat. */
+:root {
+  --maroon: #80151A; --ivory: #F7F2EC; --charcoal: #292929; --white: #FFFFFF;
+  --success: #3F6B4F; --border: #DED4CC; --secondary: #6F625B; --gold: #A77B37;
+  --surface: var(--ivory); --surface-raised: var(--white); --ink: var(--charcoal); --ink-muted: var(--secondary);
+  --brand-text: var(--maroon); --brand-fill: var(--maroon); --on-brand: var(--ivory); --hairline: var(--border);
+  --accent: var(--gold); --focus: var(--maroon); --chip-soon: #F3E6CF; --chip-soon-ink: #6A4A17;
+  --font-sans: "Noto Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-as: "Noto Sans Bengali", "Noto Sans", system-ui, sans-serif;
+  --radius-badge: 16px; --radius-option: 20px; --radius-card: 24px; --arch: 999px 999px 24px 24px;
+  --wrap: 1160px; --gutter: 20px; --section: 56px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #1C1514; --surface-raised: #271D1C; --ink: #F3ECE6; --ink-muted: #B9ACA4;
+    --brand-text: #E8A3A6; --hairline: #4A3C3A; --accent: #D2A660; --focus: #E8A3A6;
+    --chip-soon: #3A2E1C; --chip-soon-ink: #E6C78F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --surface: #1C1514; --surface-raised: #271D1C; --ink: #F3ECE6; --ink-muted: #B9ACA4;
+  --brand-text: #E8A3A6; --hairline: #4A3C3A; --accent: #D2A660; --focus: #E8A3A6;
+  --chip-soon: #3A2E1C; --chip-soon-ink: #E6C78F; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 120px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 400 16px/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+img { max-width: 100%; display: block; }
+a { color: var(--brand-text); text-underline-offset: 3px; -webkit-tap-highlight-color: transparent; }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+:lang(as) { font-family: var(--font-as); line-height: 1.5; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
+section { padding-block: var(--section); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--brand-text); font: 700 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+.eyebrow img { width: 30px; height: auto; }
+h1, h2, h3 { color: var(--brand-text); text-wrap: balance; margin: 0; }
+h2 { font-size: 27px; line-height: 1.2; font-weight: 700; }
+h3 { font-size: 18px; line-height: 26px; font-weight: 700; }
+.lede { font-size: 17px; line-height: 1.6; color: var(--ink); max-width: 60ch; }
+.muted { color: var(--ink-muted); }
+.section-head { display: grid; gap: 12px; max-width: 760px; margin-bottom: 32px; }
+.section-head p { margin: 0; }
+
+/* Buttons: full width on phones, 48px tall for thumbs */
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: var(--radius-badge); border: 2px solid var(--brand-fill); background: var(--brand-fill); color: var(--on-brand); font: 700 16px/1 var(--font-sans); text-decoration: none; text-align: center; }
+.btn:active { transform: translateY(1px); }
+.btn.plain { background: transparent; color: var(--brand-text); border-color: var(--brand-text); }
+.btn.ivory { background: var(--ivory); border-color: var(--ivory); color: var(--maroon); }
+.btn.line-ivory { background: transparent; border-color: var(--ivory); color: var(--ivory); }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: 14px; }
+.cta-row { display: grid; gap: 10px; }
+
+/* Top bar + section strip */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--surface); border-bottom: 1px solid var(--hairline); }
+.topbar .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; }
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand img { height: 30px; width: auto; }
+.nav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-block: 0 10px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { flex: none; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; padding: 7px 14px; border: 1.5px solid var(--hairline); border-radius: 999px; }
+.nav a:active { border-color: var(--brand-text); color: var(--brand-text); }
+.nav .desk { display: none; }
+
+/* Sticky bottom action (phones) */
+.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 1px solid var(--hairline); padding: 10px max(var(--gutter), env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.dock .btn { width: 100%; }
+
+/* Hero */
+.hero { padding-block: 28px var(--section); }
+.hero .grid { display: grid; gap: 32px; }
+.hero h1 { font-size: 34px; line-height: 1.12; letter-spacing: -.01em; font-weight: 700; }
+.hero h1 span:lang(as) { display: block; font-size: 21px; line-height: 1.45; margin-top: 10px; color: var(--ink); font-weight: 600; }
+.hero .lede { margin: 18px 0 24px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; margin: 32px 0 0; padding: 16px 0 0; border-top: 2px solid var(--brand-text); }
+.facts dt { font: 700 26px/1.1 var(--font-sans); color: var(--brand-text); font-variant-numeric: tabular-nums; }
+.facts dd { margin: 4px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.arch { position: relative; width: min(78%, 320px); margin: 0 auto; }
+.arch figure { margin: 0; }
+.arch .frame { aspect-ratio: 4 / 5; border-radius: var(--arch); overflow: hidden; background: var(--surface-raised); border: 2px solid var(--hairline); }
+.arch .frame img { width: 100%; height: 100%; object-fit: cover; }
+.arch .seal { position: absolute; left: -22px; bottom: 44px; width: 88px; aspect-ratio: 1; border-radius: 50%; background: var(--maroon); display: grid; place-items: center; box-shadow: 0 0 0 5px var(--surface); }
+.arch .seal img { width: 62px; }
+.arch figcaption { margin-top: 8px; font-size: 12px; color: var(--ink-muted); text-align: right; }
+
+/* App spotlight */
+.app { background: var(--surface-raised); border-block: 1px solid var(--hairline); }
+.app-grid { display: grid; gap: 40px; }
+.loop { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.loop li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+.badge { width: 44px; height: 44px; border-radius: 14px; background: var(--maroon); color: var(--ivory); display: grid; place-items: center; font: 700 18px/1 var(--font-sans); }
+.loop h3 { margin-bottom: 2px; font-size: 17px; }
+.loop p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+.exam-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+.exam-chips li { border: 1.5px solid var(--hairline); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+.courses { border: 2px solid var(--hairline); border-radius: var(--radius-card); overflow: hidden; }
+.courses table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.courses caption { text-align: left; padding: 16px 18px 8px; font: 700 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.courses th, .courses td { padding: 10px 18px; border-top: 1px solid var(--hairline); text-align: left; }
+.courses th { font-weight: 500; }
+.courses td { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-muted); white-space: nowrap; }
+.courses tfoot th, .courses tfoot td { font-weight: 700; color: var(--brand-text); border-top: 2px solid var(--brand-text); }
+
+/* Plans */
+.plans { display: grid; gap: 16px; margin-top: 40px; }
+.plan { border-radius: var(--radius-card); padding: 24px; display: grid; gap: 14px; align-content: start; border: 2px solid var(--hairline); background: var(--surface); }
+.plan.pro { background: var(--maroon); border-color: var(--maroon); color: var(--ivory); }
+.plan.pro h3, .plan.pro .price { color: var(--ivory); }
+.plan-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.price { font: 700 32px/1.15 var(--font-sans); color: var(--brand-text); font-variant-numeric: tabular-nums; margin: 0; }
+.price small { font-size: 15px; font-weight: 500; }
+.plan.pro .price { display: grid; gap: 4px; }
+.plan ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: 15px; }
+.plan.pro .note { color: var(--ivory); opacity: .9; font-size: 14px; margin: 0; }
+
+/* Status chips: always a word, never colour alone */
+.chip { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; font: 700 11px/16px var(--font-sans); letter-spacing: .06em; text-transform: uppercase; }
+.chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.live { background: var(--success); color: var(--white); }
+.chip.soon { background: var(--chip-soon); color: var(--chip-soon-ink); }
+.chip.making { background: transparent; color: var(--brand-text); box-shadow: inset 0 0 0 1.5px var(--brand-text); }
+.plan.pro .chip.soon { background: var(--ivory); color: var(--maroon); }
+
+/* Store: phones get a compact row card (thumbnail left), wider screens get full cards */
+.store-grid { display: grid; gap: 14px; }
+.product { display: grid; grid-template-columns: 96px 1fr; gap: 0; background: var(--surface-raised); border: 1px solid var(--hairline); border-radius: var(--radius-card); overflow: hidden; text-decoration: none; }
+.product .pic { overflow: hidden; background: var(--ivory); }
+.product .pic img { width: 100%; height: 100%; object-fit: cover; }
+.product .body { padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.product p { margin: 0; color: var(--ink-muted); font-size: 14.5px; line-height: 1.55; }
+.product .kind { font: 700 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.product .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.product h3 { font-size: 17px; line-height: 24px; }
+.product .go { margin-top: auto; padding-top: 4px; font-weight: 700; text-decoration: none; font-size: 15px; min-height: 32px; display: inline-flex; align-items: center; }
+.product .go::after { content: "\00a0\2192"; }
+
+/* Publicity band */
+.band { background: var(--maroon); color: var(--ivory); }
+.band h2, .band .eyebrow { color: var(--ivory); }
+.band .wrap { display: grid; gap: 36px; }
+.offer { list-style: none; margin: 24px 0 28px; padding: 0; display: grid; gap: 16px; }
+.offer li { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.offer .badge { background: var(--ivory); color: var(--maroon); font-size: 14px; }
+.offer strong { display: block; font-size: 17px; }
+.offer span { opacity: .92; font-size: 15px; }
+.band .fine { font-size: 13px; opacity: .88; margin: 16px 0 0; }
+.band .pic { display: none; }
+
+/* Explore: horizontal swipe row on phones */
+.explore-head { display: grid; gap: 20px; margin-bottom: 28px; }
+.explore-head .rg { display: none; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 78%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 12px; scrollbar-width: none; }
+.tiles::-webkit-scrollbar { display: none; }
+.tile { scroll-snap-align: start; display: grid; gap: 6px; align-content: start; padding: 20px; border: 1px solid var(--hairline); border-radius: var(--radius-card); background: var(--surface-raised); text-decoration: none; color: var(--ink); }
+.tile .label { font: 700 11px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.tile h3 { font-size: 17px; }
+.tile p { margin: 0; color: var(--ink-muted); font-size: 14.5px; line-height: 1.55; }
+.swipe-hint { font-size: 13px; color: var(--ink-muted); margin: 4px 0 0; }
+
+/* Trust + contact */
+.trust { background: var(--surface-raised); border-top: 1px solid var(--hairline); }
+.trust .wrap { display: grid; gap: 44px; }
+.trust ul { padding-left: 1.1em; margin: 16px 0 0; display: grid; gap: 10px; font-size: 15px; }
+.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; margin: 18px 0 0; }
+.contact dt { color: var(--ink-muted); font-size: 14px; }
+.contact dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+
+/* Footer */
+footer { background: var(--maroon); color: var(--ivory); padding-block: 44px 32px; }
+footer a { color: var(--ivory); display: inline-block; padding-block: 4px; }
+.foot { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+.foot .mark { grid-column: 1 / -1; }
+.foot .mark .wm { width: 200px; height: auto; }
+.foot .mark p { margin: 8px 0 0; }
+.foot h4 { margin: 0 0 8px; font: 700 12px/16px var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 15px; }
+.legal { margin-top: 36px; padding-top: 18px; border-top: 2px solid rgba(247,242,236,.6); display: grid; gap: 12px; font-size: 13px; opacity: .9; }
+.legal p { margin: 0; max-width: 70ch; }
+
+/* ---------- Tablet (≥ 640px) ---------- */
+@media (min-width: 640px) {
+  :root { --gutter: 28px; --section: 72px; }
+  body { font-size: 17px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-flex; }
+  .hero h1 { font-size: 44px; }
+  .hero h1 span:lang(as) { font-size: 26px; }
+  h2 { font-size: 32px; }
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .product { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .product .pic { aspect-ratio: 16 / 10; }
+  .product .body { padding: 22px; gap: 10px; }
+  .product p { font-size: 15.5px; }
+  .tiles { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; gap: 16px; }
+  .swipe-hint { display: none; }
+  .foot { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Desktop (≥ 960px) ---------- */
+@media (min-width: 960px) {
+  :root { --section: 96px; }
+  body { padding-bottom: 0; }
+  .dock { display: none; }
+  .topbar { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .topbar .bar { min-height: 70px; }
+  .brand img { height: 36px; }
+  .nav { overflow: visible; margin: 0; padding: 0; gap: 26px; align-items: center; }
+  .nav a { border: 0; padding: 0; font-weight: 500; font-size: 15px; }
+  .nav a:hover { color: var(--brand-text); }
+  .nav .btn { display: inline-flex; border: 2px solid var(--brand-fill); padding: 0 16px; color: var(--on-brand); }
+  .hero { padding-block: 72px 96px; }
+  .hero .grid { grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: 58px; line-height: 1.07; }
+  .hero h1 span:lang(as) { font-size: 34px; }
+  .hero .lede { font-size: 19px; margin: 24px 0 32px; }
+  h2 { font-size: 40px; line-height: 1.16; }
+  h3 { font-size: 20px; line-height: 28px; }
+  .section-head { margin-bottom: 48px; gap: 14px; }
+  .facts dt { font-size: 30px; }
+  .facts dd { font-size: 14px; }
+  .arch { width: min(100%, 470px); margin: 0 0 0 auto; }
+  .arch .seal { width: 124px; left: -30px; bottom: 60px; box-shadow: 0 0 0 6px var(--surface); }
+  .arch .seal img { width: 88px; }
+  .app-grid { grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .loop { gap: 28px; }
+  .loop li, .offer li { grid-template-columns: 52px 1fr; gap: 20px; }
+  .badge { width: 52px; height: 52px; border-radius: var(--radius-badge); font-size: 22px; }
+  .offer .badge { font-size: 15px; }
+  .loop h3 { font-size: 20px; }
+  .loop p { font-size: 16px; }
+  .plan { padding: 32px; }
+  .price { font-size: 40px; }
+  .store-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+  .product { grid-column: span 2; }
+  .product.wide { grid-column: span 3; grid-template-columns: 42% 1fr; grid-template-rows: 1fr; }
+  .product.wide .pic { aspect-ratio: auto; }
+  .band .wrap { grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+  .band .pic { display: block; border-radius: var(--arch); overflow: hidden; aspect-ratio: 4 / 5; max-width: 400px; justify-self: center; border: 2px solid rgba(247,242,236,.35); }
+  .band .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .explore-head { grid-template-columns: 1fr auto; align-items: end; gap: 32px; margin-bottom: 48px; }
+  .explore-head .rg { display: block; width: 220px; height: auto; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .tile { padding: 24px; }
+  .tile:hover, .product:hover { border-color: var(--brand-text); }
+  .trust .wrap { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .foot { grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 40px; }
+  .foot .mark { grid-column: auto; }
+    .foot .mark .wm { width: 220px; }
+  .legal { display: flex; justify-content: space-between; gap: 16px; }
+}
 </style>
 </head>
 <body>
 
-<header>
-  <p><img src="icon-192.png" width="48" height="48" alt="AxomRank logo"></p>
-  <h1>AxomRank</h1>
-  <p class="lead">Free, bilingual (English and Assamese) preparation for Assam government exams. Short lessons, real previous-year questions and source-checked Assam history, made for aspirants across Assam.</p>
-  <p>
-    <a class="button" href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=button">Open the free app</a>
-    <a class="button plain" href="https://axomrank.com/axomrank-blog/?utm_source=homepage&amp;utm_medium=button">Read the blog</a>
-  </p>
+<header class="topbar">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="AxomRank home"><img src="assets/brand/wordmark-maroon.svg" alt="AxomRank" width="166" height="30"></a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#app">The app</a>
+      <a href="#store">Products</a>
+      <a href="#publicity">Publicity</a>
+      <a href="#explore">Free resources</a>
+      <a href="/axomrank-blog/">Blog</a>
+      <a href="#contact">Contact</a>
+      <a class="btn small desk" href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=nav">Open the app</a>
+    </nav>
+  </div>
 </header>
 
 <main>
 
-<h2>Who AxomRank is for</h2>
-<ul>
-  <li><strong>ADRE</strong> (Assam Direct Recruitment Exam) Grade III and Grade IV aspirants</li>
-  <li><strong>APSC CCE</strong> (Assam Civil Services) Prelims aspirants</li>
-  <li><strong>Assam TET</strong> candidates</li>
-  <li><strong>Assam Police</strong> SI and Constable aspirants</li>
-  <li>Students, teachers and anyone who wants to learn Assam's history, geography and culture</li>
-</ul>
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow"><img src="assets/brand/insignia-gold.webp" alt="" width="34" height="24">Assam government exams</p>
+      <h1>Learn for Assam's exams, every day, in your language.<span lang="as">অসমৰ পৰীক্ষাৰ বাবে, নিজৰ ভাষাত।</span></h1>
+      <p class="lede">The AxomRank app gives you short bilingual lessons, real previous-year questions and a daily review plan for ADRE, APSC CCE, Assam TET and Assam Police. Our books, mock tests and question papers are built around it.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=hero">Open the free app</a>
+        <a class="btn plain" href="#store">See all products</a>
+      </div>
+      <dl class="facts">
+        <div><dt>301</dt><dd>bilingual lessons</dd></div>
+        <div><dt>12</dt><dd>courses in 11 subjects</dd></div>
+        <div><dt>2,398</dt><dd>checked previous-year questions</dd></div>
+        <div><dt>17</dt><dd>kinds of practice question</dd></div>
+      </dl>
+    </div>
+    <div class="arch">
+      <figure>
+        <div class="frame"><img src="assets/img/lm-03.webp" alt="A woman revises on her phone on a wooden veranda, an open notebook on her lap." width="1100" height="1100" fetchpriority="high"></div>
+        <figcaption>AI-generated illustration</figcaption>
+      </figure>
+      <div class="seal"><img src="assets/brand/insignia-gold.webp" alt="" width="92" height="64"></div>
+    </div>
+  </div>
+</section>
 
-<h2>Why students use AxomRank</h2>
-<ul>
-  <li><strong>Free to start, no login needed.</strong> Open the app and begin a lesson.</li>
-  <li><strong>English and Assamese together.</strong> Every lesson is written in both languages.</li>
-  <li><strong>Works offline</strong> on ordinary Android phones, and can be installed from the browser like an app.</li>
-  <li><strong>Built on the real exams.</strong> Our practice and analysis come from the actual question papers set by SLRC, APSC, SLPRB and the education department.</li>
-  <li><strong>Remember, not just read.</strong> Short story-based lessons, 13 kinds of practice question and spaced review bring back what you are about to forget.</li>
-  <li><strong>Source-checked.</strong> History lessons name their sources, and where sources disagree we say so.</li>
-</ul>
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="app-grid">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow">The app</p>
+          <h2>One app for your whole preparation</h2>
+          <p class="muted">Free to start, with no sign-in. It works offline on ordinary Android phones and installs from the browser. Every lesson is written in English and Assamese.</p>
+        </div>
+        <ol class="loop">
+          <li><span class="badge">1</span><div><h3>Read a short story card</h3><p>Each unit teaches one idea in a few lines, with the Assamese beside the English.</p></div></li>
+          <li><span class="badge">2</span><div><h3>Practise straight away</h3><p>Seventeen question types, from multiple choice to matching names, dates and places.</p></div></li>
+          <li><span class="badge">3</span><div><h3>Understand every answer</h3><p>Explanations show the working. Pass a lesson with 80% on the first try to move on.</p></div></li>
+          <li><span class="badge">4</span><div><h3>Review before you forget</h3><p>Spaced review, weak points and your past mistakes come back in the day's plan.</p></div></li>
+        </ol>
+        <ul class="exam-chips" aria-label="Exams covered">
+          <li>ADRE Grade III &amp; IV</li><li>APSC CCE Prelims</li><li>Assam TET</li><li>Assam Police SI</li>
+        </ul>
+      </div>
+      <div class="courses">
+        <table>
+          <caption>Courses in the app</caption>
+          <tbody>
+            <tr><th>Assam History</th><td>93 lessons</td></tr>
+            <tr><th>Indian Polity</th><td>60 lessons</td></tr>
+            <tr><th>Indian History</th><td>33 lessons</td></tr>
+            <tr><th>Reasoning</th><td>23 lessons</td></tr>
+            <tr><th>English</th><td>21 lessons</td></tr>
+            <tr><th>Geography (Assam and foundations)</th><td>17 lessons</td></tr>
+            <tr><th>Mathematics</th><td>16 lessons</td></tr>
+            <tr><th>General Science &amp; Environment</th><td>14 lessons</td></tr>
+            <tr><th>Child Development &amp; Pedagogy (TET)</th><td>10 lessons</td></tr>
+            <tr><th>Economy &amp; Welfare</th><td>7 lessons</td></tr>
+            <tr><th>General Awareness</th><td>7 lessons</td></tr>
+          </tbody>
+          <tfoot><tr><th>All courses</th><td>301 lessons</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
 
-<h2>The AxomRank app</h2>
-<p>The app is our main product: <a href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=courses">axomrank.pages.dev</a>.</p>
-<table>
-  <tr><th>Course</th><th>Lessons</th></tr>
-  <tr><td>Assam History</td><td>93 lessons, 382 units, 27 checkpoints</td></tr>
-  <tr><td>Indian Polity (Constitution)</td><td>60</td></tr>
-  <tr><td>Indian History</td><td>32</td></tr>
-  <tr><td>Reasoning</td><td>23</td></tr>
-  <tr><td>Mathematics</td><td>16</td></tr>
-  <tr><td>Geography Foundations</td><td>10</td></tr>
-  <tr><td>Assam Geography</td><td>6</td></tr>
-  <tr><td>Ahom kingdom deep dive</td><td>41 (one per reign)</td></tr>
-</table>
-<p>More courses (economy, science, English, computer and Assam culture) are planned.</p>
+    <div class="plans" aria-label="Plans">
+      <article class="plan">
+        <div class="plan-top"><h3>Free</h3><span class="chip live">Available now</span></div>
+        <p class="price">₹0</p>
+        <ul>
+          <li>One new unit every day</li>
+          <li>Daily review, weak points, mistakes and checkpoints</li>
+          <li>Works offline; no sign-in needed to start</li>
+        </ul>
+        <a class="btn plain" href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=plan-free">Start free</a>
+      </article>
+      <article class="plan pro">
+        <div class="plan-top"><h3>AxomRank Pro</h3><span class="chip soon">Opening soon</span></div>
+        <p class="price"><span>₹99 <small>for 31 days</small></span><span>₹499 <small>for a year</small></span></p>
+        <ul>
+          <li>Every unit, as many as you want each day</li>
+          <li>A prepaid pass: it never renews by itself</li>
+          <li>Linked to your Google account, so it follows you to any phone</li>
+        </ul>
+        <p class="note">Bought inside the app. Until Pro opens, everything in the app is free.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2>Learn Assam's history</h2>
-<h3><a href="https://axomrank.com/ahom-kingdom-history/">Ahom Kingdom History</a></h3>
-<p>The Ahom kingdom from 1228 to 1838: the story chapter by chapter, all 41 reigns on one timeline, the people and painted scenes of the chronicles, short films and a story map.</p>
-<h3><a href="https://axomrank.com/ahom-kingdom-history/lessons/">Ahom Kings lessons</a></h3>
-<p>41 short, game-like lessons, one for each Swargadeo, from Sukaphaa to Purandar Singha.</p>
-<h3><a href="https://axomrank.com/assam-history-map/">Assam Through Time</a></h3>
-<p>An interactive map that plays Assam's history year by year, from 350 CE to today.</p>
-<h3><a href="https://axomrank.com/assam-history-characters/">Assam History Characters</a></h3>
-<p>328 people of Assam's history, from Pushyavarman to Tarun Gogoi, with portraits and scenes.</p>
-<h3><a href="https://axomrank.com/assam-visual-archive/">Assam Visual Archive</a></h3>
-<p>Scenes, community portraits, cultural objects and photographs of Assam.</p>
-<p><em>Paintings and portraits on these sites are modern artistic reconstructions, not likenesses from the period.</em></p>
+<section id="store">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Products</p>
+      <h2>Books, mock tests and papers for Assam's exams</h2>
+      <p class="muted">Everything we make comes from the real question papers set by SLRC, APSC, SLPRB and the education department. Each product shows where it stands today.</p>
+    </div>
+    <div class="store-grid">
+      <article class="product">
+        <div class="pic"><img src="assets/img/lm-02.webp" alt="Two adults write in notebooks at a shared veranda table." width="760" height="760" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Mock tests</span><span class="chip soon">Coming to the app</span></div>
+          <h3>Timed full-length mock tests</h3>
+          <p>Practise under exam conditions, then see which topics cost you marks. Built from the pattern of each exam.</p>
+          <a class="go" href="mailto:angsudas62@gmail.com?subject=Tell%20me%20when%20AxomRank%20mock%20tests%20open">Tell me when it opens</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="pic"><img src="assets/img/lm-01.webp" alt="A woman studies at a wooden desk in a warm-lit room at dusk." width="760" height="760" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Previous-year papers</span><span class="chip live">Free now</span></div>
+          <h3>2,398 checked PYQs, with answers</h3>
+          <p>23 papers from ADRE, APSC CCE, Assam TET, HS TET, Assam Police and DME. Each answer says whether it comes from an official key.</p>
+          <a class="go" href="/assam-exam-pyq/practice/">Practise a paper</a>
+        </div>
+      </article>
+      <article class="product">
+        <div class="pic"><img src="assets/img/nb-01.webp" alt="A maroon book, an ivory notebook and a pencil on an ivory background." width="760" height="760" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Ebook series</span><span class="chip making">In production</span></div>
+          <h3>Assam: A History of Its Land and People</h3>
+          <p>Thirteen books, 222 chapters, from prehistory to today, with tables, revision summaries and practice questions. Book 01, <em>Before the Kingdoms</em>, is being written.</p>
+          <a class="go" href="mailto:angsudas62@gmail.com?subject=Reserve%20Book%2001%3A%20Before%20the%20Kingdoms">Ask to be told on release</a>
+        </div>
+      </article>
+      <article class="product wide">
+        <div class="pic"><img src="assets/img/ht-01.webp" alt="An illustrated two-storey pavilion inspired by Rang Ghar, with a curved roof and arched openings." width="1100" height="1100" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Illustrated book</span><span class="chip making">Sample chapter ready</span></div>
+          <h3>Assam in Pictures</h3>
+          <p>Assam's history from 350 to 2011 in 38 chapters and 440 pictures, made for revision. The sample chapter on Lachit Barphukan is finished.</p>
+          <a class="go" href="mailto:angsudas62@gmail.com?subject=Assam%20in%20Pictures">Ask about the book</a>
+        </div>
+      </article>
+      <article class="product wide">
+        <div class="pic"><img src="assets/img/ae-01.webp" alt="A braided river winds between sandbars beside a wooden veranda." width="1600" height="1600" loading="lazy"></div>
+        <div class="body">
+          <div class="meta"><span class="kind">Blog</span><span class="chip live">Free, updated weekly</span></div>
+          <h3>Exam guides from real papers</h3>
+          <p>69 guides: what 1,290 ADRE questions tell you, APSC Prelims trends, syllabi, district facts and the list of all 41 Ahom reigns.</p>
+          <a class="go" href="/axomrank-blog/">Read the blog</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<h2>Free resources for aspirants</h2>
-<ul>
-  <li><a href="https://github.com/axomrank/assam-exam-pyq">Previous-year questions</a>: 2,398 questions from 23 papers (ADRE 2022 and 2024, APSC CCE Prelims 2023–2025, Assam Police 2025, Assam TET 2021, DME 2025), with answers and topic tags. Each answer says whether it is from an official key or is our worked solution.</li>
-  <li><a href="https://github.com/axomrank/assam-exam-syllabus">Syllabus collection</a>: syllabi and exam patterns for 12 Assam recruitment boards.</li>
-  <li><a href="https://axomrank.com/assam-maps/">Assam maps</a>: districts, villages, constituencies and more, to explore or download.</li>
-  <li><a href="https://axomrank.com/floor-test-simulator/">The Floor Test</a>: learn how parliamentary majorities work by playing.</li>
-  <li><a href="https://axomrank.com/axomrank-blog/">AxomRank blog</a>: exam analysis built from real papers, for example <a href="https://axomrank.com/axomrank-blog/adre-previous-year-questions-analysis/">what 1,290 ADRE questions tell you</a> and <a href="https://axomrank.com/axomrank-blog/ahom-kings-list/">the list of all 41 Ahom reigns</a>.</li>
-</ul>
+<section class="band" id="publicity">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Publicity</p>
+      <h2>Reach Assam's exam aspirants</h2>
+      <ul class="offer">
+        <li><span class="badge">01</span><div><strong>Sponsored carousels</strong><span>Square cards in the AxomRank style for Instagram and Facebook.</span></div></li>
+        <li><span class="badge">02</span><div><strong>Featured blog articles</strong><span>A guide or announcement on the AxomRank blog, read by students across Assam.</span></div></li>
+        <li><span class="badge">03</span><div><strong>Launch announcements</strong><span>For coaching centres, bookshops, publishers and institutions with something for aspirants.</span></div></li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn ivory" href="mailto:angsudas62@gmail.com?subject=Publicity%20with%20AxomRank">Ask for rates</a>
+        <a class="btn line-ivory" href="https://wa.me/917896505109">WhatsApp us</a>
+      </div>
+      <p class="fine">Every sponsored post is labelled as sponsored.</p>
+    </div>
+    <div class="pic"><img src="assets/img/nb-03.webp" alt="Ivory paper cards beside a maroon speech-bubble sculpture." width="760" height="760" loading="lazy"></div>
+  </div>
+</section>
 
-<h2>Coming next</h2>
-<ul>
-  <li>Previous-year question practice and timed mock tests inside the app</li>
-  <li><em>Assam: A History of Its Land and People</em>, a book series for exam aspirants (Book 01 is in production)</li>
-  <li>More Assamese-language content</li>
-</ul>
+<section id="explore">
+  <div class="wrap">
+    <div class="explore-head">
+      <div class="section-head" style="margin:0">
+        <p class="eyebrow">Free resources</p>
+        <h2>Explore Assam's history, maps and exams</h2>
+        <p class="muted">Open sites and datasets anyone can use. Paintings and portraits on them are modern reconstructions, not likenesses from the period.</p>
+      </div>
+      <img class="rg" src="assets/brand/rang-ghar-maroon.svg" alt="" width="220" height="120">
+    </div>
+    <p class="swipe-hint">Swipe for more →</p>
+    <div class="tiles">
+      <a class="tile" href="/ahom-kingdom-history/"><span class="label">History</span><h3>Ahom Kingdom History</h3><p>1228 to 1838: the story, all 41 reigns on one timeline, people, painted scenes and a story map.</p></a>
+      <a class="tile" href="/ahom-kingdom-history/lessons/"><span class="label">Lessons</span><h3>Ahom Kings lessons</h3><p>41 short bilingual lessons, one for each Swargadeo, from Sukaphaa to Purandar Singha.</p></a>
+      <a class="tile" href="/assam-history-map/"><span class="label">Map</span><h3>Assam Through Time</h3><p>An interactive map that plays Assam's history year by year, from 350 CE to today.</p></a>
+      <a class="tile" href="/assam-history-characters/"><span class="label">People</span><h3>Assam History Characters</h3><p>328 people of Assam's history, from Pushyavarman to Tarun Gogoi.</p></a>
+      <a class="tile" href="/assam-exam-pyq/dashboard/"><span class="label">Exam data</span><h3>What Assam's exams ask</h3><p>A dashboard of 19,219 questions from 219 papers, by subject and topic.</p></a>
+      <a class="tile" href="/assam-maps/"><span class="label">Maps</span><h3>Assam maps</h3><p>Districts, villages, constituencies and railways, to explore or download.</p></a>
+      <a class="tile" href="/assam-visual-archive/"><span class="label">Gallery</span><h3>Assam Visual Archive</h3><p>Scenes, community portraits, cultural objects and licensed photographs.</p></a>
+      <a class="tile" href="/assam-heritage-ai-art/"><span class="label">Gallery</span><h3>Heritage art</h3><p>58 illustrated interpretations of Assam's history, legends and architecture.</p></a>
+      <a class="tile" href="/floor-test-simulator/"><span class="label">Polity</span><h3>The Floor Test</h3><p>Learn how parliamentary majorities and floor tests work by playing.</p></a>
+    </div>
+  </div>
+</section>
 
-<h2>Our promise</h2>
-<p>We check important facts, say clearly when something is uncertain, and correct mistakes openly. If you find an error, write to us with the page, the claim and a source.</p>
-
-<h2>About and contact</h2>
-<p>AxomRank is run as a sole proprietorship by <strong>Angsuman Das</strong>.</p>
-<p>Email: <a href="mailto:angsuman.das@rgu.ac.in">angsuman.das@rgu.ac.in</a><br>
-Phone: <a href="tel:+917896505109">+91 78965 05109</a><br>
-Code and open data: <a href="https://github.com/axomrank">github.com/axomrank</a></p>
+<section class="trust">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Our promise</p>
+      <h2>Checked facts, corrected openly</h2>
+      <ul>
+        <li>We check important facts against official and primary sources.</li>
+        <li>Where sources disagree, we say so instead of picking one quietly.</li>
+        <li>We never promise selection, a rank or a score.</li>
+        <li>Found a mistake? Send us the page, the claim and a source, and we will correct it in public.</li>
+      </ul>
+    </div>
+    <div class="contact" id="contact">
+      <p class="eyebrow">About and contact</p>
+      <h2>Made in Assam</h2>
+      <p>AxomRank is run as a sole proprietorship by <strong>Angsuman Das</strong>.</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:angsudas62@gmail.com">angsudas62@gmail.com</a></dd>
+        <dt>Phone</dt><dd><a href="tel:+917896505109">+91 78965 05109</a></dd>
+        <dt>Open data</dt><dd><a href="https://github.com/axomrank">github.com/axomrank</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
 
 </main>
 
+<div class="dock"><a class="btn" href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=dock">Open the free app</a></div>
+
 <footer>
-  <p>AxomRank · Free preparation for Assam government exams · <a href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=footer">App</a> · <a href="https://axomrank.com/axomrank-blog/">Blog</a> · <a href="https://github.com/axomrank">GitHub</a></p>
-  <p>AxomRank is an independent learning project. It is not affiliated with SLRC, APSC, SLPRB or any government body. Always check official notices for exam dates and rules.</p>
+  <div class="wrap">
+    <div class="foot">
+      <div class="mark">
+        <img class="wm" src="assets/brand/wordmark-ivory.svg" alt="AxomRank" width="190" height="34">
+        <p lang="as">অসমৰ জ্ঞান আৰু শিক্ষা</p>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="https://axomrank.pages.dev/?utm_source=homepage&amp;utm_medium=footer">AxomRank app</a></li>
+          <li><a href="/assam-exam-pyq/practice/">PYQ practice</a></li>
+          <li><a href="/axomrank-blog/">Blog</a></li>
+          <li><a href="https://github.com/axomrank/assam-exam-syllabus">Syllabus collection</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#app">AxomRank Pro</a></li>
+          <li><a href="#store">Mock tests</a></li>
+          <li><a href="#store">Books and ebooks</a></li>
+          <li><a href="#publicity">Publicity</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Policies</h4>
+        <ul>
+          <li><a href="https://axomrank.pages.dev/terms">Terms</a></li>
+          <li><a href="https://axomrank.pages.dev/privacy">Privacy</a></li>
+          <li><a href="https://axomrank.pages.dev/refund">Refunds</a></li>
+          <li><a href="https://axomrank.pages.dev/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>AxomRank is an independent learning project. It is not affiliated with SLRC, APSC, SLPRB or any government body. Always check official notices for exam dates and rules. Illustrations on this page are AI-generated.</p>
+      <p>Learn. Understand. Explore Assam.</p>
+    </div>
+  </div>
 </footer>
 
 </body>
