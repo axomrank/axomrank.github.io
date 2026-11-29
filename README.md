@@ -2,7 +2,7 @@
 
 > The public home page of AxomRank: free, bilingual (English and Assamese) preparation for Assam government exams (ADRE, APSC CCE, Assam TET, Assam Police).
 
-**[Live site](https://axomrank.github.io/)** · **[Open the app](https://axomrank.pages.dev)** · [All AxomRank repositories](https://github.com/axomrank)
+**[Live site](https://axomrank.com/)** · **[Open the app](https://axomrank.pages.dev)** · [All AxomRank repositories](https://github.com/axomrank)
 
 ## What is here
 
@@ -15,7 +15,7 @@
 
 The AxomRank app itself is **not** in this repository. It is private and is deployed to Cloudflare Pages at https://axomrank.pages.dev.
 
-This repository's name makes it GitHub's *user site* for the account, so it serves `https://axomrank.github.io/`. Each other public repository with GitHub Pages is served under it, for example `/axomrank-blog/` and `/ahom-kingdom-history/`.
+This repository's name makes it GitHub's *user site* for the account, so it serves `https://axomrank.com/`. Each other public repository with GitHub Pages is served under it, for example `/axomrank-blog/` and `/ahom-kingdom-history/`.
 
 ## Editing
 
