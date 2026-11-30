@@ -22,7 +22,7 @@ This repository's name makes it GitHub's *user site* for the account, so it serv
 | [app.axomrank.com](https://app.axomrank.com) | axomrank-app (Cloudflare Pages; also axomrank.pages.dev) |
 | [blog.axomrank.com](https://blog.axomrank.com) | axomrank-blog |
 | [pyq.axomrank.com](https://pyq.axomrank.com) | assam-exam-pyq |
-| [assamhistory.axomrank.com](https://assamhistory.axomrank.com) | assam-history-map |
+| [map.axomrank.com](https://map.axomrank.com) | assam-history-map |
 | [ahom.axomrank.com](https://ahom.axomrank.com) | ahom-kingdom-history |
 | [people.axomrank.com](https://people.axomrank.com) | assam-history-characters |
 | [maps.axomrank.com](https://maps.axomrank.com) | assam-maps |
