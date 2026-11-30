@@ -2,7 +2,7 @@
 
 > The public home page of AxomRank: free, bilingual (English and Assamese) preparation for Assam government exams (ADRE, APSC CCE, Assam TET, Assam Police).
 
-**[Live site](https://axomrank.com/)** · **[Open the app](https://axomrank.pages.dev)** · [All AxomRank repositories](https://github.com/axomrank)
+**[Live site](https://axomrank.com/)** · **[Open the app](https://app.axomrank.com)** · [All AxomRank repositories](https://github.com/axomrank)
 
 ## What is here
 
