@@ -15,7 +15,20 @@
 
 The AxomRank app itself is **not** in this repository. It is private and is deployed to Cloudflare Pages at https://axomrank.pages.dev.
 
-This repository's name makes it GitHub's *user site* for the account, so it serves `https://axomrank.com/`. Each other public repository with GitHub Pages is served under it, for example `/axomrank-blog/` and `/ahom-kingdom-history/`.
+This repository's name makes it GitHub's *user site* for the account, so it serves `https://axomrank.com/`. Each other public site has its own subdomain (a CNAME at Spaceship plus the custom domain set in that repository's Pages settings). Old `axomrank.com/<repo>/` addresses redirect to it automatically.
+
+| Subdomain | Repository |
+|---|---|
+| [app.axomrank.com](https://app.axomrank.com) | axomrank-app (Cloudflare Pages; also axomrank.pages.dev) |
+| [blog.axomrank.com](https://blog.axomrank.com) | axomrank-blog |
+| [pyq.axomrank.com](https://pyq.axomrank.com) | assam-exam-pyq |
+| [assamhistory.axomrank.com](https://assamhistory.axomrank.com) | assam-history-map |
+| [ahom.axomrank.com](https://ahom.axomrank.com) | ahom-kingdom-history |
+| [people.axomrank.com](https://people.axomrank.com) | assam-history-characters |
+| [maps.axomrank.com](https://maps.axomrank.com) | assam-maps |
+| [archive.axomrank.com](https://archive.axomrank.com) | assam-visual-archive |
+| [art.axomrank.com](https://art.axomrank.com) | assam-heritage-ai-art |
+| [floortest.axomrank.com](https://floortest.axomrank.com) | floor-test-simulator |
 
 ## Editing
 
