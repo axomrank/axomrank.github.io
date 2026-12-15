@@ -10,6 +10,6 @@
 ## Home page design
 
 - index.html follows the AxomRank design system (axomrank-brand-assets/design-system): maroon #80151A, ivory #F7F2EC, Noto Sans / Noto Sans Bengali, the Rang Ghar wordmark and the gold winged insignia.
-- It is a storefront: the app is the central product; mock tests, PYQs, ebooks, books, the blog and publicity sit around it. Each product shows its real status chip (Available now / Free now / Coming to the app / In production / Opening soon). Change a chip only when the product's state changes.
+- It is a storefront: the app is the central product; mock tests, PYQs, ebooks, books, the blog and publicity sit around it. Each product shows its real status in words (Available now / Being drawn / Being written / Sample chapter ready / In closed testing). Change a chip only when the product's state changes.
 - Mobile first: 90% of visitors are on phones. Base CSS is the phone layout; min-width 640px and 960px add tablet and desktop.
 - Illustrations in assets/img come from axomrank-brand-assets/illustrations/collection-v1 and are AI-generated; keep the label on the page.
